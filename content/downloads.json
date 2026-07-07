@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "nameZh": "產品規格表",
+      "nameEn": "Product Spec Sheet",
+      "descZh": "玻璃纖維合撚紗規格",
+      "descEn": "Glass fiber twisted yarn specs",
+      "size": "162 KB",
+      "file": "files/fit-product-spec-sheet.pdf",
+      "icon": "doc"
+    },
+    {
+      "nameZh": "線軸尺寸資訊",
+      "nameEn": "Bobbin Dimension Information",
+      "descZh": "合撚紗線軸規格",
+      "descEn": "Twisted-yarn bobbin dimensions",
+      "size": "116 KB",
+      "file": "files/FIT-Bobbin_Dimesion_Information__EN_.pdf",
+      "icon": "doc"
+    },
+    {
+      "nameZh": "包裝資訊",
+      "nameEn": "Packaging Information",
+      "descZh": "出貨包裝方式",
+      "descEn": "Shipping & packaging",
+      "size": "261 KB",
+      "file": "files/FIT-Packaging_Information__EN_.pdf",
+      "icon": "box"
+    },
+    {
+      "nameZh": "安全資料表 (MSDS)",
+      "nameEn": "Safety Data Sheet (MSDS)",
+      "descZh": "玻璃纖維合撚紗 MSDS",
+      "descEn": "Fiberglass plied yarn MSDS",
+      "size": "281 KB",
+      "file": "files/msds-en-fiberglass-plied-yarn.pdf",
+      "icon": "shield"
+    }
+  ]
+}

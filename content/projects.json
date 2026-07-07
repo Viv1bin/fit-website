@@ -1,0 +1,13 @@
+{
+  "items": [
+    { "cat": "t", "img": "assets/banner4.png", "titleZh": "運動場遮陽棚", "titleEn": "Sports field canopy" },
+    { "cat": "t", "img": "assets/banner3.png", "titleZh": "風雨球場屋頂", "titleEn": "All-weather court roof" },
+    { "cat": "m", "img": "assets/banner2.png", "titleZh": "建築外牆網格膜", "titleEn": "Façade mesh membrane" },
+    { "cat": "t", "img": "assets/banner1.png", "titleZh": "公共設施遮棚", "titleEn": "Public facility canopy" },
+    { "cat": "m", "img": "assets/product-2.png", "titleZh": "採光通風立面", "titleEn": "Daylight & vent façade" },
+    { "cat": "s", "img": "assets/IMG_6601.png", "titleZh": "室內吸音天花", "titleEn": "Acoustic ceiling" },
+    { "cat": "t", "img": "assets/product-3.png", "titleZh": "停車棚膜結構", "titleEn": "Car-port membrane" },
+    { "cat": "s", "img": "assets/pic-3.png", "titleZh": "音樂廳吸音膜", "titleEn": "Concert-hall acoustics" },
+    { "cat": "m", "img": "assets/product-1.png", "titleZh": "廠房外牆翻新", "titleEn": "Plant façade renewal" }
+  ]
+}

@@ -1,0 +1,114 @@
+# =====================================================================
+# Configuration du CMS (Decap) — interface d'administration du site F.I.T
+# Les chemins sont relatifs à la RACINE du dépôt Git (= contenu du dossier
+# "website"). Voir DEPLOY.md pour le branchement GitHub + Netlify.
+# =====================================================================
+
+backend:
+  name: git-gateway
+  branch: main            # adapter si votre branche principale s'appelle "master"
+
+# Dossier où sont déposées les images/PDF importés depuis le CMS
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+locale: "fr"
+
+# Affiche les libellés "Enregistrer", "Publier"… en français
+# (Decap est traduit ; locale: fr active le français de l'interface)
+
+collections:
+  # ------------------------------------------------------------------
+  - name: "actualites"
+    label: "Actualités"
+    description: "Ajouter / modifier / supprimer les actualités (bilingue ZH + EN)."
+    files:
+      - name: "news"
+        label: "Liste des actualités"
+        file: "content/news.json"
+        format: "json"
+        editor: { preview: false }
+        fields:
+          - name: "items"
+            label: "Actualités"
+            label_singular: "Actualité"
+            widget: "list"
+            summary: "{{fields.date}} — {{fields.titleZh}}"
+            fields:
+              - { name: "id", label: "ID (nombre unique)", widget: "number", value_type: "int" }
+              - { name: "date", label: "Date (format AAAA.MM.JJ)", widget: "string" }
+              - { name: "img", label: "Image", widget: "image" }
+              - { name: "video", label: "C'est une vidéo ?", widget: "boolean", default: false, required: false }
+              - { name: "tagZh", label: "Étiquette (中文)", widget: "string" }
+              - { name: "tagEn", label: "Tag (English)", widget: "string" }
+              - { name: "titleZh", label: "Titre (中文)", widget: "string" }
+              - { name: "titleEn", label: "Title (English)", widget: "string" }
+              - { name: "source", label: "Lien source / vidéo (facultatif)", widget: "string", required: false }
+              - { name: "bodyZh", label: "Contenu 中文 (un paragraphe par ligne)", widget: "list", field: { name: "p", label: "Paragraphe", widget: "text" } }
+              - { name: "bodyEn", label: "Body English (one paragraph per line)", widget: "list", field: { name: "p", label: "Paragraph", widget: "text" } }
+
+  # ------------------------------------------------------------------
+  - name: "telechargements"
+    label: "Téléchargements"
+    description: "Gérer les fichiers PDF téléchargeables."
+    files:
+      - name: "downloads"
+        label: "Liste des téléchargements"
+        file: "content/downloads.json"
+        format: "json"
+        editor: { preview: false }
+        fields:
+          - name: "items"
+            label: "Fichiers"
+            label_singular: "Fichier"
+            widget: "list"
+            summary: "{{fields.nameZh}}"
+            fields:
+              - { name: "nameZh", label: "Nom (中文)", widget: "string" }
+              - { name: "nameEn", label: "Name (English)", widget: "string" }
+              - { name: "descZh", label: "Description (中文)", widget: "string" }
+              - { name: "descEn", label: "Description (English)", widget: "string" }
+              - { name: "size", label: "Taille (ex: 162 KB)", widget: "string" }
+              - { name: "file", label: "Fichier PDF", widget: "file" }
+              - { name: "icon", label: "Icône", widget: "select", default: "doc", options: ["doc", "box", "shield"] }
+
+  # ------------------------------------------------------------------
+  - name: "projets"
+    label: "Projets"
+    description: "Galerie d'images des réalisations (séries T / M / S)."
+    files:
+      - name: "projects"
+        label: "Galerie de projets"
+        file: "content/projects.json"
+        format: "json"
+        editor: { preview: false }
+        fields:
+          - name: "items"
+            label: "Projets"
+            label_singular: "Projet"
+            widget: "list"
+            summary: "{{fields.titleZh}} ({{fields.cat}})"
+            fields:
+              - { name: "cat", label: "Série", widget: "select", options: [ { label: "T — Remblai / Ombrage", value: "t" }, { label: "M — Maille / Façade", value: "m" }, { label: "S — Acoustique", value: "s" } ] }
+              - { name: "img", label: "Image", widget: "image" }
+              - { name: "titleZh", label: "Titre (中文)", widget: "string" }
+              - { name: "titleEn", label: "Title (English)", widget: "string" }
+
+  # ------------------------------------------------------------------
+  - name: "pages"
+    label: "Pages personnalisées (HTML)"
+    label_singular: "Page personnalisée"
+    description: "Créer une page libre en collant du HTML. Accessible via page.html?slug=identifiant"
+    folder: "content/pages"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "slug"
+    format: "json"
+    extension: "json"
+    summary: "{{titleZh}} (page.html?slug={{slug}})"
+    fields:
+      - { name: "slug", label: "Identifiant URL (ex: promo-2026, sans espace)", widget: "string" }
+      - { name: "titleZh", label: "Titre (中文)", widget: "string" }
+      - { name: "titleEn", label: "Title (English)", widget: "string" }
+      - { name: "htmlZh", label: "Contenu HTML (中文)", widget: "text" }
+      - { name: "htmlEn", label: "Contenu HTML (English)", widget: "text" }
