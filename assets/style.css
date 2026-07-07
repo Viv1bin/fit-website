@@ -390,9 +390,9 @@ body.no-scroll{overflow:hidden}
 .info-card a:hover{color:var(--blue)}
 .form{padding:36px}
 .form__row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field{margin-bottom:18px;display:flex;flex-direction:column;gap:7px}
+.field{margin-bottom:18px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .field label{font-weight:600;font-size:.9rem}
-.field input,.field textarea{font-family:inherit;font-size:.97rem;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.7);outline:0;transition:.25s;resize:vertical}
+.field input,.field textarea{width:100%;font-family:inherit;font-size:.97rem;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.7);outline:0;transition:.25s;resize:vertical}
 .field input:focus,.field textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(31,111,235,.12)}
 .map{width:100%;height:340px;border:0;border-radius:var(--radius);margin-top:40px;box-shadow:var(--shadow-sm)}
 
