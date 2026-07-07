@@ -37,7 +37,7 @@
     }).join('');
     host.innerHTML =
       '<nav class="nav" id="nav">' +
-        '<a class="nav__brand" href="index.html"><img src="assets/LOGO.png" alt="F.I.T 冠閤企業"></a>' +
+        '<a class="nav__brand" href="index.html"><img src="assets/Logo-liquid-glass.png" alt="F.I.T 冠閤企業"></a>' +
         '<div class="nav__links">' + links + '</div>' +
         '<div class="nav__tools">' +
           '<form class="nav__search" action="#" onsubmit="return false">' +
