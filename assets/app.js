@@ -216,7 +216,20 @@
 
     var form = $('contactForm');
     if (form) form.addEventListener('submit', function (e) {
-      e.preventDefault(); var note = $('formNote'); if (note) { note.style.display = 'block'; form.reset(); }
+      e.preventDefault();
+      var note = $('formNote'), err = $('formErr'), btn = form.querySelector('button[type=submit]');
+      if (note) note.style.display = 'none';
+      if (err) err.style.display = 'none';
+      if (btn) btn.disabled = true;
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.success) { if (note) note.style.display = 'block'; form.reset(); }
+        else if (err) err.style.display = 'block';
+      }).catch(function () { if (err) err.style.display = 'block'; })
+        .then(function () { if (btn) btn.disabled = false; });
     });
   }
 
